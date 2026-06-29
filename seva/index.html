@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shivaji Group Palanpur</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <style>
+    :root{
+      --bg1:#07111f;--bg2:#0f1f36;--card:#ffffff12;--card2:#ffffff1a;--text:#f5f7ff;--muted:#cbd5e1;
+      --accent:#d4af37;--accent2:#ffdf7e;--danger:#ff6b6b;--ok:#2dd4bf;--shadow:0 20px 60px rgba(0,0,0,.35);
+      --radius:28px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;background:
+      radial-gradient(circle at top,#1c3a63 0%,transparent 30%),linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text)}
+    body::before{content:"";position:fixed;inset:0;background:url('https://images.unsplash.com/photo-1524492412937-b28074a5d7da?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;opacity:.08;pointer-events:none;filter:grayscale(100%)}
+    .wrap{min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px}
+    .app{width:min(1100px,100%);position:relative}
+    .topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;background:linear-gradient(135deg,#ffffff18,#ffffff0c);backdrop-filter:blur(14px);border:1px solid #ffffff1f;border-radius:22px;box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:14px}
+    .crest{width:52px;height:52px;border-radius:16px;background:linear-gradient(135deg,var(--accent),#8b6b12);display:grid;place-items:center;color:#111;font-weight:900;box-shadow:0 10px 30px rgba(212,175,55,.35)}
+    .brand h1,.hero h2,.panel h2{margin:0}
+    .brand p{margin:3px 0 0;color:var(--muted);font-size:.94rem}
+    .admin-btn,.btn,.mini-btn{border:0;cursor:pointer;border-radius:999px;padding:14px 22px;font-weight:700;transition:.25s transform,.25s opacity,.25s background;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+    .admin-btn{background:#ffffff14;color:var(--text);border:1px solid #ffffff24}
+    .admin-btn:hover,.btn:hover,.mini-btn:hover{transform:translateY(-2px)}
+    .screen{display:none;margin-top:22px}
+    .screen.active{display:block}
+    .hero,.panel{background:linear-gradient(180deg,#ffffff14,#ffffff0b);border:1px solid #ffffff22;border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(16px)}
+    .hero{padding:34px;display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center}
+    .hero .photo{min-height:420px;border-radius:24px;overflow:hidden;border:1px solid #ffffff22;background:linear-gradient(135deg,#fff2,#fff1)}
+    .hero .photo img,.avatar img{width:100%;height:100%;object-fit:cover;display:block}
+    .hero .photo img{min-height:420px}
+    .hero h2{font-size:clamp(2rem,5vw,4.6rem);line-height:1.02;text-transform:uppercase;letter-spacing:.04em;background:linear-gradient(90deg,#fff,var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero .subtitle{color:var(--muted);font-size:1.08rem;line-height:1.7;max-width:52ch}
+    .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+    .btn{background:linear-gradient(135deg,var(--accent),#c08f17);color:#131313}
+    .btn.secondary,.mini-btn{background:#ffffff12;color:var(--text);border:1px solid #ffffff20}
+    .panel{padding:28px}
+    .form-grid{display:grid;grid-template-columns:220px 1fr 1fr;gap:18px}
+    .avatar{height:100%;min-height:280px;border:1px dashed #ffffff2e;border-radius:22px;overflow:hidden;display:grid;place-items:center;background:#ffffff0b;position:relative}
+    .avatar .ph{position:absolute;inset:auto 18px 18px 18px;background:#00000070;padding:10px 12px;border-radius:14px;text-align:center;color:#fff;font-size:.92rem}
+    label{display:block;font-size:.9rem;color:#e9eefb;margin:0 0 8px}
+    input,textarea{width:100%;padding:14px 16px;border-radius:16px;border:1px solid #ffffff24;background:#ffffff10;color:var(--text);outline:none}
+    input::placeholder,textarea::placeholder{color:#c5cfdf88}
+    textarea{min-height:112px;resize:vertical}
+    .field{margin-bottom:16px}
+    .span2{grid-column:span 2}
+    .actions{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+    .status{color:var(--ok);font-weight:700;min-height:24px}
+    .admin-login,.admin-panel{background:linear-gradient(180deg,#0f1c31ee,#0b1424ee);border:1px solid #ffffff1f;border-radius:28px;box-shadow:var(--shadow)}
+    .admin-login{max-width:520px;margin:80px auto 0;padding:30px}
+    .admin-panel{padding:24px;margin-top:22px}
+    .panel-head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+    .table-wrap{overflow:auto;border-radius:20px;border:1px solid #ffffff14}
+    table{width:100%;border-collapse:collapse;min-width:1100px;background:#ffffff08}
+    th,td{padding:14px 12px;text-align:left;border-bottom:1px solid #ffffff14;vertical-align:top}
+    th{position:sticky;top:0;background:#0e1a2ccc;color:#fff;font-size:.92rem;backdrop-filter:blur(8px)}
+    tr:hover td{background:#ffffff06}
+    .mini-btn{padding:9px 13px;border-radius:12px}
+    .mini-btn.danger{background:linear-gradient(135deg,#7f1d1d,#ef4444);border-color:#ff7b7b66}
+    .mini-btn.ok{background:linear-gradient(135deg,#14532d,#22c55e);border-color:#7ee2a166}
+    .modal{position:fixed;inset:0;background:#000000a8;display:none;align-items:center;justify-content:center;padding:18px;z-index:99}
+    .modal.active{display:flex}
+    .modal .box{width:min(720px,100%);background:linear-gradient(180deg,#12213bee,#0d1729ee);border:1px solid #ffffff25;border-radius:26px;padding:24px;box-shadow:var(--shadow)}
+    .modal .grid{display:grid;grid-template-columns:180px 1fr;gap:18px}
+    .badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#ffffff12;border:1px solid #ffffff20;color:#e8eef9;font-size:.92rem}
+    .note{margin-top:14px;color:var(--muted);font-size:.94rem;line-height:1.6}
+    .pdf-card{width:794px;background:linear-gradient(180deg,#101d33,#0a1220);color:#fff;padding:28px;border-radius:22px}
+    .pdf-head{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid #ffffff22;padding-bottom:18px;margin-bottom:22px}
+    .pdf-logo{width:74px;height:74px;border-radius:18px;background:linear-gradient(135deg,var(--accent),#8b6b12);display:grid;place-items:center;color:#111;font-weight:900;font-size:1.4rem}
+    .pdf-body{display:grid;grid-template-columns:220px 1fr;gap:22px}
+    .pdf-photo{width:220px;height:280px;border-radius:18px;overflow:hidden;border:1px solid #ffffff22}
+    .pdf-photo img{width:100%;height:100%;object-fit:cover}
+    .pdf-info{display:grid;gap:14px}
+    .pdf-row{padding:14px 16px;background:#ffffff10;border:1px solid #ffffff1e;border-radius:14px}
+    .pdf-row b{display:block;font-size:.9rem;color:#ffd86b;margin-bottom:6px}
+    @media (max-width: 900px){
+      .hero,.form-grid,.modal .grid,.pdf-body{grid-template-columns:1fr}
+      .span2{grid-column:span 1}
+      .hero .photo{min-height:300px}
+      .hero .photo img{min-height:300px}
+      .pdf-card{width:100%}
+      table{min-width:900px}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="app">
+      <div class="topbar">
+        <div class="brand">
+          <div class="crest">SG</div>
+          <div>
+            <h1>Shivaji Group Palanpur</h1>
+            <p>Premium I-Card Registration & Admin System</p>
+          </div>
+        </div>
+        <button class="admin-btn" id="adminOpen">Admin</button>
+      </div>
+
+      <section class="screen active" id="homeScreen">
+        <div class="hero">
+          <div>
+            <span class="badge">Premium Identity Platform</span>
+            <h2>Shivaji Group Palanpur</h2>
+            <p class="subtitle">આ website I-card registration માટે premium landing page તરીકે બનાવેલી છે. Home page પર photo, attractive heading અને registration button છે.</p>
+            <div class="cta">
+              <button class="btn" id="goRegister">Registration for Shivaji Group Palanpur I Card</button>
+              <button class="btn secondary" id="scrollPreview">Preview System</button>
+            </div>
+            <p class="note">Admin panel private છે અને login પછી જ records જોવા, edit કરવા, delete કરવા અને PDF બનાવવા મળે છે.
+              📞 સંપર્ક માહિતી | Contact Information
+વેબસાઇટ સંબંધિત કોઈપણ પ્રશ્ન, સૂચન, માહિતી અથવા અન્ય કામકાજ માટે નીચે આપેલ સંપર્ક નંબરો પર નિઃસંકોચ સંપર્ક કરી શકો છો.
+દેવડા યશરાજસિંહ
+📱 મોબાઇલ: 94272 08545
+માનવ રાવલ
+📱 મોબાઇલ: 81550 87039
+અમારી ટીમ આપના પ્રશ્નો અને સૂચનોનું સ્વાગત કરે છે તથા શક્ય તેટલી વહેલી તકે સહાય કરવા માટે પ્રતિબદ્ધ છે.
+            </p>
+          </div>
+          <div class="photo">
+            <img src="file:///C:/Users/manav/Desktop/360_F_1553972211_JcSyfERce8VmjmzHfiiOWVd79tAuXyvA.jpg" />
+          </div>
+        </div>
+      </section>
+
+      <section class="screen" id="registerScreen">
+        <div class="panel">
+          <h2 style="margin-bottom:6px">Registration Form</h2>
+          <p style="margin-top:0;color:var(--muted)">Photo, full name, contact number, address અને final submit button.</p>
+          <form id="regForm" class="form-grid">
+            <div class="avatar">
+              <img id="previewImg" src="https://via.placeholder.com/600x800/0f172a/e2e8f0?text=Upload+Photo" alt="preview" />
+              <div class="ph">Photo preview</div>
+            </div>
+            <div class="span2">
+              <div class="field"><label>Photo</label><input type="file" id="photoInput" accept="image/*" required></div>
+              <div class="field"><label>Full Name</label><input type="text" id="fullName" placeholder="Enter full name" required></div>
+              <div class="field"><label>Contact Number</label><input type="tel" id="contact" placeholder="Enter contact number" required></div>
+              <div class="field"><label>Address</label><textarea id="address" placeholder="Enter address" required></textarea></div>
+              <div class="actions">
+                <button type="button" class="btn secondary" id="backHome">Back</button>
+                <button type="submit" class="btn">OK / Finish Registration</button>
+              </div>
+              <div class="status" id="formStatus"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <section class="screen" id="adminLoginScreen">
+        <div class="admin-login">
+          <h2>Admin Login</h2>
+          <p style="color:var(--muted)">Private admin panel access only.</p>
+          <div class="field"><label>Password</label><input type="password" id="adminPassword" placeholder="Enter admin password"></div>
+          <div class="actions">
+            <button class="btn secondary" id="adminBack">Back</button>
+            <button class="btn" id="adminLoginBtn">Login</button>
+          </div>
+          <div class="status" id="adminLoginStatus"></div>
+        </div>
+      </section>
+
+      <section class="screen" id="adminPanelScreen">
+        <div class="admin-panel">
+          <div class="panel-head">
+            <div>
+              <h2>Shivaji Group Palanpur - Admin Panel</h2>
+              <p style="margin:6px 0 0;color:var(--muted)">Registered members, edit, cancel, PDF, and private data management.</p>
+            </div>
+            <button class="btn secondary" id="logoutBtn">Logout</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Photo</th><th>Name</th><th>Contact</th><th>Address</th><th>PDF</th><th>Actions</th></tr>
+              </thead>
+              <tbody id="membersTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <div class="modal" id="editModal">
+    <div class="box">
+      <div class="panel-head" style="margin-bottom:18px">
+        <h2>Edit Member</h2>
+        <button class="mini-btn" id="closeModal">X</button>
+      </div>
+      <div class="grid">
+        <div class="avatar" style="min-height:220px"><img id="editPreview" src="" alt="edit preview"></div>
+        <div>
+          <div class="field"><label>Photo URL or Data</label><input type="text" id="editPhoto"></div>
+          <div class="field"><label>Full Name</label><input type="text" id="editName"></div>
+          <div class="field"><label>Contact</label><input type="tel" id="editContact"></div>
+          <div class="field"><label>Address</label><textarea id="editAddress"></textarea></div>
+          <div class="actions">
+            <button class="btn secondary" id="cancelEdit">Cancel</button>
+            <button class="btn" id="saveEdit">Save Changes</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="pdfModal">
+    <div class="box" style="width:min(860px,100%)">
+      <div class="panel-head" style="margin-bottom:18px">
+        <h2>PDF Preview</h2>
+        <div class="actions" style="margin:0">
+          <button class="mini-btn ok" id="downloadPdfBtn">Download PDF</button>
+          <button class="mini-btn" id="sharePdfBtn">Share PDF</button>
+          <button class="mini-btn" id="closePdfModal">X</button>
+        </div>
+      </div>
+      <div id="pdfPreviewArea"></div>
+    </div>
+  </div>
+
+  <script>
+    const ADMIN_PASSWORD = 'manav00';
+    const LS_KEY = 'shivaji_group_palanpur_members';
+    const screens = {home:homeScreen, register:registerScreen, login:adminLoginScreen, admin:adminPanelScreen};
+    const show = s => Object.values(screens).forEach(x=>x.classList.remove('active')) || screens[s].classList.add('active');
+    const members = () => JSON.parse(localStorage.getItem(LS_KEY) || '[]');
+    const saveMembers = arr => localStorage.setItem(LS_KEY, JSON.stringify(arr));
+    let editIndex = -1;
+    let currentPdfBlob = null;
+
+    function renderTable(){
+      const rows = members();
+      membersTable.innerHTML = rows.length ? rows.map((m,i)=>`
+        <tr>
+          <td><img src="${m.photo}" alt="photo" style="width:58px;height:58px;border-radius:16px;object-fit:cover;border:1px solid #ffffff22"></td>
+          <td>${m.name}</td>
+          <td>${m.contact}</td>
+          <td>${m.address}</td>
+          <td>
+            <button class="mini-btn ok" onclick="makePdf(${i})">PDF</button>
+          </td>
+          <td>
+            <button class="mini-btn ok" onclick="openEdit(${i})">Edit</button>
+            <button class="mini-btn danger" onclick="removeMember(${i})">Delete</button>
+          </td>
+        </tr>`).join('') : `<tr><td colspan="6" style="text-align:center;padding:28px;color:#cbd5e1">No registrations yet</td></tr>`;
+    }
+
+    function openEdit(i){
+      const m = members()[i];
+      editIndex = i;
+      editPhoto.value = m.photo;
+      editName.value = m.name;
+      editContact.value = m.contact;
+      editAddress.value = m.address;
+      editPreview.src = m.photo;
+      editModal.classList.add('active');
+    }
+
+    function removeMember(i){
+      const arr = members();
+      arr.splice(i,1);
+      saveMembers(arr);
+      renderTable();
+    }
+
+    function buildPdfCard(m){
+      return `
+        <div class="pdf-card" id="pdfCard">
+          <div class="pdf-head">
+            <div>
+              <div style="font-size:30px;font-weight:900;letter-spacing:1px">Shivaji Group Palanpur</div>
+              <div style="color:#cbd5e1;margin-top:6px">Official Registration Record</div>
+            </div>
+            <div class="pdf-logo">SG</div>
+          </div>
+          <div class="pdf-body">
+            <div class="pdf-photo">
+              <img src="${m.photo}" alt="member photo">
+            </div>
+            <div class="pdf-info">
+              <div class="pdf-row"><b>Full Name</b>${m.name}</div>
+              <div class="pdf-row"><b>Contact Number</b>${m.contact}</div>
+              <div class="pdf-row"><b>Address</b>${m.address}</div>
+              <div class="pdf-row"><b>Generated At</b>${new Date().toLocaleString()}</div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    async function generatePdfForMember(member){
+      pdfPreviewArea.innerHTML = buildPdfCard(member);
+      pdfModal.classList.add('active');
+
+      const card = document.getElementById('pdfCard');
+      const canvas = await html2canvas(card, {scale:2, useCORS:true, backgroundColor:null});
+      const imgData = canvas.toDataURL('image/png');
+      const { jsPDF } = window.jspdf;
+      const pdf = new jsPDF('p','mm','a4');
+      const pageW = pdf.internal.pageSize.getWidth();
+      const pageH = pdf.internal.pageSize.getHeight();
+      const imgW = pageW - 20;
+      const imgH = canvas.height * imgW / canvas.width;
+      pdf.addImage(imgData, 'PNG', 10, 10, imgW, Math.min(imgH, pageH - 20));
+      currentPdfBlob = pdf.output('blob');
+      return pdf;
+    }
+
+    async function makePdf(index){
+      const m = members()[index];
+      await generatePdfForMember(m);
+      downloadPdfBtn.onclick = async () => {
+        const pdf = await generatePdfForMember(m);
+        pdf.save(`${m.name.replaceAll(' ','_')}_Shivaji_Group_Palanpur.pdf`);
+      };
+      sharePdfBtn.onclick = async () => {
+        const pdf = await generatePdfForMember(m);
+        const file = new File([pdf.output('blob')], `${m.name.replaceAll(' ','_')}.pdf`, {type:'application/pdf'});
+        if (navigator.canShare && navigator.canShare({files:[file]})) {
+          await navigator.share({title:'Shivaji Group Palanpur PDF', text:m.name, files:[file]});
+        } else {
+          pdf.save(`${m.name.replaceAll(' ','_')}_Shivaji_Group_Palanpur.pdf`);
+        }
+      };
+    }
+
+    window.openEdit = openEdit;
+    window.removeMember = removeMember;
+    window.makePdf = makePdf;
+
+    photoInput.addEventListener('change', e => {
+      const f = e.target.files[0];
+      if(f) previewImg.src = URL.createObjectURL(f);
+    });
+
+    goRegister.onclick = () => show('register');
+    scrollPreview.onclick = () => document.getElementById('homeScreen').scrollIntoView({behavior:'smooth'});
+    backHome.onclick = () => show('home');
+    adminOpen.onclick = () => show('login');
+    adminBack.onclick = () => show('home');
+    logoutBtn.onclick = () => show('home');
+
+    adminLoginBtn.onclick = () => {
+      adminLoginStatus.textContent = adminPassword.value === ADMIN_PASSWORD ? (show('admin'), renderTable(), 'Login successful') : 'Wrong password';
+      adminPassword.value = '';
+    };
+
+    regForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const f = photoInput.files[0];
+      if(!f){ formStatus.textContent='Please upload a photo'; return; }
+      const reader = new FileReader();
+      reader.onload = async () => {
+        const arr = members();
+        const member = {
+          photo: reader.result,
+          name: fullName.value.trim(),
+          contact: contact.value.trim(),
+          address: address.value.trim()
+        };
+        arr.push(member);
+        saveMembers(arr);
+        regForm.reset();
+        previewImg.src='https://via.placeholder.com/600x800/0f172a/e2e8f0?text=Upload+Photo';
+        formStatus.textContent='Registration completed successfully';
+        show('home');
+        await generatePdfForMember(member);
+      };
+      reader.readAsDataURL(f);
+    });
+
+    closeModal.onclick = cancelEdit.onclick = () => editModal.classList.remove('active');
+    editPhoto.addEventListener('input',()=>editPreview.src=editPhoto.value||'https://via.placeholder.com/600x800/0f172a/e2e8f0?text=Preview');
+    saveEdit.onclick = () => {
+      const arr = members();
+      arr[editIndex] = {
+        photo:editPhoto.value,
+        name:editName.value,
+        contact:editContact.value,
+        address:editAddress.value
+      };
+      saveMembers(arr);
+      editModal.classList.remove('active');
+      renderTable();
+    };
+
+    closePdfModal.onclick = () => pdfModal.classList.remove('active');
+
+    window.addEventListener('load', renderTable);
+  </script>
+</body>
+</html>
